@@ -10,7 +10,7 @@ namespace ContosoUnivercity.Models
 		public int CourseID {  get; set; }
 		public string Title { get; set; }
 		public int Credits { get; set; }
-		//Navigation propertis
+		//Navigation propertis//
 		public ICollection<Enrollment> Enrollments { get; set; }
 	}
 }
