@@ -8,10 +8,10 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace ContosoUnivercity.Migrations
+namespace ContosoUniversity.Migrations
 {
-    [DbContext(typeof(ContosoUnivercityContext))]
-    [Migration("20261215114630_CUmigration")]
+    [DbContext(typeof(ContosoUniversityContext))]
+    [Migration("20261215121731_CUmigration")]
     partial class CUmigration
     {
         /// <inheritdoc />
@@ -24,7 +24,7 @@ namespace ContosoUnivercity.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("ContosoUnivercity.Models.Course", b =>
+            modelBuilder.Entity("ContosoUniversity.Models.Course", b =>
                 {
                     b.Property<int>("CourseID")
                         .HasColumnType("int");
@@ -38,10 +38,10 @@ namespace ContosoUnivercity.Migrations
 
                     b.HasKey("CourseID");
 
-                    b.ToTable("Course");
+                    b.ToTable("Courses");
                 });
 
-            modelBuilder.Entity("ContosoUnivercity.Models.Enrollment", b =>
+            modelBuilder.Entity("ContosoUniversity.Models.Enrollment", b =>
                 {
                     b.Property<int>("EnrollmentID")
                         .ValueGeneratedOnAdd()
@@ -64,10 +64,10 @@ namespace ContosoUnivercity.Migrations
 
                     b.HasIndex("StudentID");
 
-                    b.ToTable("Enrollment");
+                    b.ToTable("Enrollments");
                 });
 
-            modelBuilder.Entity("ContosoUnivercity.Models.Student", b =>
+            modelBuilder.Entity("ContosoUniversity.Models.Student", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -88,18 +88,18 @@ namespace ContosoUnivercity.Migrations
 
                     b.HasKey("ID");
 
-                    b.ToTable("Student");
+                    b.ToTable("Students");
                 });
 
-            modelBuilder.Entity("ContosoUnivercity.Models.Enrollment", b =>
+            modelBuilder.Entity("ContosoUniversity.Models.Enrollment", b =>
                 {
-                    b.HasOne("ContosoUnivercity.Models.Course", "Course")
+                    b.HasOne("ContosoUniversity.Models.Course", "Course")
                         .WithMany("Enrollments")
                         .HasForeignKey("CourseID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("ContosoUnivercity.Models.Student", "Student")
+                    b.HasOne("ContosoUniversity.Models.Student", "Student")
                         .WithMany()
                         .HasForeignKey("StudentID")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -110,7 +110,7 @@ namespace ContosoUnivercity.Migrations
                     b.Navigation("Student");
                 });
 
-            modelBuilder.Entity("ContosoUnivercity.Models.Course", b =>
+            modelBuilder.Entity("ContosoUniversity.Models.Course", b =>
                 {
                     b.Navigation("Enrollments");
                 });
