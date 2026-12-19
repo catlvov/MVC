@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
-namespace ContosoUnivercity
+namespace ContosoUniversity
 {
 	public class PaginatedList<T>: List<T>
 	{
@@ -11,7 +11,7 @@ namespace ContosoUnivercity
 			this.PageIndex = pageIndex;
 			this.TotalPages = count/pageSize;
 
-			if (count % TotalPages % pageSize > 0) TotalPages++;
+			if (count % pageSize > 0) TotalPages++;
 
 			this.AddRange(items);
 		}

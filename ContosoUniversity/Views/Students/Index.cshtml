@@ -1,6 +1,5 @@
 @* @model IEnumerable<ContosoUniversity.Models.Student> *@
-    @model PaginatedList<ContosoUniversity.Models.Student>
-
+@model PaginatedList<ContosoUniversity.Models.Student>
 
 @{
     ViewData["Title"] = "Students";
@@ -63,7 +62,7 @@
 
 @{
     string prevDisabled = Model.HasPreviousPage ? "" : "disabled";
-    string nextDisaabled = Model.HasNextPage ? "" : "disabld";
+    string nextDisaabled = Model.HasNextPage ? "" : "disabled";
 }
 
 <div class="paginated-list">
@@ -75,7 +74,7 @@
         Prev
     </a>
     <div>
-        @for(int i=0; i <= Model.TotalPages; i++)
+        @for(int i=1; i <= Model.TotalPages; i++)
         {
         <a asp-action="Index"
            asp-route-sortOrder="@ViewData["CurrentSort"]"

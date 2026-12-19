@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ContosoUniversity.Models;
-using ContosoUnivercity;
+using ContosoUniversity;
 
 public class StudentsController : Controller
 {
